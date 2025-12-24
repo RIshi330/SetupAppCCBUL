@@ -14,25 +14,29 @@ class _DemoScreenState extends State<DemoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            ElevatedButton(onPressed: () async {
-              Database db = Database();
-              setState(() {
-                apiResponse = "API has been called please wait while the response is being fetched ....";
-              });
-              await db.getData({
-                "parameter_one" : "value of the parameter here"
-              }).then((value) {
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ElevatedButton(onPressed: () async {
+                Database db = Database();
+                setState(() {
+                  apiResponse = "API has been called please wait while the response is being fetched ....";
+                });
+
+                var value = await db.getData({
+                  "demo_call" : "true", // mandatory parameter to get the response
+                  "parameter_one" : "value of the parameter here"
+                });
+
                 setState(() {
                   apiResponse = "API response: $value";
                 });
-              });
 
-            }, child: Text("Call Api",),),
-            Text(apiResponse)
-          ],
+              }, child: Text("Call Api",),),
+              Text(apiResponse)
+            ],
+          ),
         ),
       ),
     );

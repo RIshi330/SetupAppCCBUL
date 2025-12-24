@@ -19,7 +19,7 @@ class Database {
 
     try {
       final response = await http.post(
-        Uri.parse(baseUrl),
+        Uri.parse(baseUrlLegacy),
         body: postBody,
         headers: <String, String>{
           'APP_ID' : appId.toString(),

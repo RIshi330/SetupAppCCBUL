@@ -4,8 +4,8 @@ const String appName = 'Setup App';
 const String rs = '₹';
 const String appId = "5";
 const String marketplaceId = "5";
-const String baseUrl = "https://1jammu.in/data_update_setup";
-const String baseUrlLegacy = "https://1jammu.in/android";
+const String baseUrl = "https://1jammu.in/data_update_setup/";
+const String baseUrlLegacy = "https://1jammu.in/android/";
 
 const String razorpayTestKey = "rzp_test_pi2fEEfhC66GKs";
 const String vendorType = '2';
